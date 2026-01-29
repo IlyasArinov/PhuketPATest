@@ -1,65 +1,100 @@
-import Image from "next/image";
+import RealEstateCard from '@/components/ui/real-estate-card';
+import { cookies } from 'next/headers';
+import { Currency } from '@/components/ui/header';
 
-export default function Home() {
+export interface Estate {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  area?: number;
+}
+
+export default async function Page() {
+  const cookieStore = await cookies();
+  const currency = (cookieStore.get('currency')?.value || 'TBH') as Currency;
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="w-full">
+      <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-3 gap-8">
+        {estates.map((estate) => (
+          <RealEstateCard estate={estate} currency={currency} key={estate.id} />
+        ))}
+      </div>
+      <div className="rounded-lg p-4"></div>
+    </main>
   );
 }
+
+const estates = [
+  {
+    id: 1,
+    name: 'Riviera Jomtien 1BR Condo',
+    price: 3850060,
+    image: 'https://picsum.photos/400/300',
+    area: 35,
+  },
+  {
+    id: 2,
+    name: 'Dusit Grand Condo View',
+    price: 2750000,
+    image: 'https://picsum.photos/400/300',
+    area: 34,
+  },
+  {
+    id: 3,
+    name: 'Laviq Sukhumvit 57 Condo',
+    price: 7500000,
+    image: 'https://picsum.photos/400/300',
+    area: 39,
+  },
+  {
+    id: 4,
+    name: 'The Ashton Asoke 2BR',
+    price: 10300000,
+    image: 'https://picsum.photos/400/300',
+    area: 68,
+  },
+  {
+    id: 5,
+    name: 'Central Pattaya Azure Hotel & Condo',
+    price: 4500000,
+    image: 'https://picsum.photos/400/300',
+    area: 47,
+  },
+  {
+    id: 6,
+    name: 'City Garden Tower 2BR',
+    price: 9500000,
+    image: 'https://picsum.photos/400/300',
+    area: 76,
+  },
+  {
+    id: 7,
+    name: 'Luxury Villa Hua Yai',
+    price: 15000000,
+    image: 'https://picsum.photos/400/300',
+    area: 311,
+  },
+  {
+    id: 8,
+    name: '3BR House Rama 2 Bangkok',
+    price: 7290000,
+    image: 'https://picsum.photos/400/300',
+    area: 150,
+  },
+  {
+    id: 9,
+    name: 'Sea Sand Sun Beach Condo',
+    price: 4000000,
+    image: 'https://picsum.photos/400/300',
+    area: 39,
+  },
+  {
+    id: 10,
+    name: 'Studio Pattaya Condo',
+    price: 3200000,
+    image: 'https://picsum.photos/400/300',
+    area: 30,
+  },
+];

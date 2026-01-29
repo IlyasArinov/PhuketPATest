@@ -2,7 +2,8 @@
 import React from 'react';
 import Select from '@/components/ui/select';
 import { setCurrency } from '@/app/actions';
-import { Currency } from '@/components/header';
+import { Currency } from '@/components/ui/header';
+import { currencies } from '@/entities/currency';
 
 const CurrencySelector = ({ currency }: { currency: Currency }) => {
   const handleChange = async (newCurrency: Currency) => {
@@ -16,12 +17,10 @@ const CurrencySelector = ({ currency }: { currency: Currency }) => {
         await handleChange(newValue);
       }}
       value={currency}
-      items={[
-        { label: 'THB', value: 'THB' },
-        { label: 'USD', value: 'USD' },
-        { label: 'EUR', value: 'EUR' },
-        { label: 'RUB', value: 'RUB' },
-      ]}
+      items={Object.values(currencies).map((currency) => ({
+        value: currency.name,
+        label: currency.name,
+      }))}
     />
   );
 };

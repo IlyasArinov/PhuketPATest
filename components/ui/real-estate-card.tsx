@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Estate } from '@/app/page';
 
 import { Badge } from '@/components/ui/badge';
@@ -12,32 +12,9 @@ import {
 } from '@/components/ui/card';
 import Image from 'next/image';
 import { Currency } from '@/components/ui/header';
-import { currencies } from '@/entities/currency';
-
-const RATE = {
-  TBH: 1,
-  USD: 0.032,
-  EUR: 0.0263,
-  RUB: 2.57,
-};
+import Price from '@/components/ui/price';
 
 const RealEstateCard = ({ estate, currency }: { estate: Estate; currency: Currency }) => {
-  const price = useMemo(() => {
-    const newPrice = Math.round(RATE[currency] * estate.price);
-
-    let formattedNewPrice = new Intl.NumberFormat('en-US', {
-      useGrouping: true,
-    }).format(newPrice);
-
-    if (currencies[currency].isPositionAfter) {
-      formattedNewPrice = `${formattedNewPrice} ${currencies[currency].icon}`;
-    } else {
-      formattedNewPrice = `${currencies[currency].icon} ${formattedNewPrice}`;
-    }
-
-    return formattedNewPrice;
-  }, [currency, estate.price]);
-
   return (
     <Card className="relative mx-auto w-full pt-0">
       <div className="relative">
@@ -63,7 +40,7 @@ const RealEstateCard = ({ estate, currency }: { estate: Estate; currency: Curren
       </CardHeader>
       <CardFooter>
         <div className="front-semibold"></div>
-        {price}
+        <Price currency={currency} price={estate.price} />
       </CardFooter>
     </Card>
   );
