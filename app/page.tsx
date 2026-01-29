@@ -16,7 +16,7 @@ export default async function Page() {
 
   return (
     <main className="w-full">
-      <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
         {estates.map((estate) => (
           <RealEstateCard estate={estate} currency={currency} key={estate.id} />
         ))}

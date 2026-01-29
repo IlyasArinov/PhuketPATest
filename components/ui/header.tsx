@@ -9,7 +9,7 @@ const Header = async () => {
   const currency = (cookieStore.get('currency')?.value || 'TBH') as Currency;
 
   return (
-    <header className="max-w-6xl h-24 rounded-lg flex items-center mb-5 justify-between bg-white shadow-md mx-auto px-4">
+    <header className="max-w-6xl py-4 rounded-lg flex items-center mb-5 justify-between bg-white shadow-md mx-auto px-4">
       <div>
         <h1 className="text-2xl font-bold">PhuketPA</h1>
         <div className="text-sm text-muted-foreground max-w-3xl">
