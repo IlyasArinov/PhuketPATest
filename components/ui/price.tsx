@@ -12,8 +12,9 @@ const RATE = {
 const Price = ({ price, currency }: { price: number; currency: Currency }) => {
   const newPrice = Math.round(RATE[currency] * price);
 
-  let formattedNewPrice = new Intl.NumberFormat('en-US', {
+  let formattedNewPrice = new Intl.NumberFormat(currency === 'RUB' ? 'ru-RU' : 'en-US', {
     useGrouping: true,
+    currency: currency,
   }).format(newPrice);
 
   if (currencies[currency].isPositionAfter) {
